@@ -156,3 +156,14 @@ Validation: isolated PostgreSQL migration/RLS/ownership/rollback/numbering tests
 PDF generation and multipage visual inspection, production build, TypeScript,
 ESLint and browser layout/form checks. See supabase/README.md for activation,
 operation and remaining staging/iPhone checks.
+
+
+## 2026-11-03 — Zero-budget preview launch preparation
+
+- Applied EvokeFlow identity to login/sidebar, app metadata, favicon, install icons and offline screen; excluded the private CRM from indexing.
+- Added a free Render Blueprint for the existing Next.js CRM and a separate static demo-request landing, with automatic deployments disabled. Vercel configuration remains portable; no paid service or account change was made.
+- Added a configuration/schema/HTTP preflight and liveness endpoint without reading business records or applying live migrations.
+- Included the portable branded landing source, with sample data, honest preview/access messaging and deployment-origin stamping.
+- Refreshed public offline asset cache version and verified old CRM caches are removed without touching other apps.
+- Live database activation, signup-setting verification, public hosting, physical iPhone checks and separate-business isolation remain rollout work.
+- Fixed the observed Supabase Preview failure caused by duplicate project-file policies; a new PostgreSQL test verifies retries preserve restrictive existing policy definitions. No live SQL was executed.

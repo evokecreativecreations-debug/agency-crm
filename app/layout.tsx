@@ -6,23 +6,24 @@ import { AuthProvider } from "@/features/auth/AuthContext";
 import { ThemeProvider } from "@/components/layout/ThemeProvider";
 
 export const metadata: Metadata = {
-  title: "Agency CRM",
-  description: "Internal CRM — inquiries to invoices, in one place.",
+  title: "EvokeFlow CRM",
+  description: "From first inquiry to final payment. Your private EvokeFlow workspace.",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Agency CRM",
+    title: "EvokeFlow",
   },
+  robots: { index: false, follow: false },
   icons: {
     icon: "/icons/icon-192.png",
-    apple: "/icons/icon-192.png",
+    apple: "/icons/apple-touch-icon.png",
   },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#111111",
+  themeColor: "#102722",
 };
 
 export default function RootLayout({

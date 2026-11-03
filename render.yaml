@@ -1,0 +1,26 @@
+# Free beta configuration. Confirm $0 resources and no billing card before creation.
+# Idle services sleep. Supabase remains the existing database and storage provider.
+services:
+  - type: web
+    name: evokeflow-crm
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start -- --hostname 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false
+      - key: CRM_TIME_ZONE
+        value: Asia/Karachi
+  - type: web
+    name: evokeflow-landing
+    runtime: static
+    buildCommand: node scripts/prepare-landing.mjs
+    staticPublishPath: ./marketing/evokeflow/dist
+    autoDeployTrigger: "off"

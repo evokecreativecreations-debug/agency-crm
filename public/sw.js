@@ -1,7 +1,7 @@
 // Cache only public offline assets. CRM pages, API responses and auth data
 // always use the network and are never stored in this service worker's cache.
 const CACHE_PREFIX = "agency-crm-shell-";
-const CACHE_NAME = `${CACHE_PREFIX}v2`;
+const CACHE_NAME = `${CACHE_PREFIX}v3`;
 const OFFLINE_URL = "/offline.html";
 const ASSETS = [OFFLINE_URL, "/icons/icon-192.png", "/icons/icon-512.png"];
 

@@ -1,36 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EvokeFlow CRM
 
-## Getting Started
+From first inquiry to final payment. A private agency workspace built with Next.js, Supabase and Tailwind CSS, with a separate public product-preview landing page.
 
-First, run the development server:
+## Run locally
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Use Node.js 22 or 24. Copy `.env.local.example` to `.env.local`, supply your own Supabase public URL/key, then run `npm ci` and `npm run dev`. Keep real credentials out of Git. Optional website/email integration secrets are not needed for the sample preview.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The CRM starts at `/dashboard` and requires an existing authorized agency account. `/style-guide/workflow-preview` is an illustrative sample with no saved changes. The standalone landing source lives at `marketing/evokeflow/dist`; serve it with any static HTTP server.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm test`: isolated PostgreSQL/RLS/rollback and application regression tests; no live database records are changed.
+- `npm run lint` and `npm run build`: code and production build checks.
+- `npm run launch:check`: configuration checks; add `-- --url http://127.0.0.1:3000` for anonymous HTTP smoke checks or `-- --database` for read-only schema/signup checks.
 
-## Learn More
+## Launch and data model
 
-To learn more about Next.js, take a look at the following resources:
+Read [LAUNCH.md](LAUNCH.md) before deployment and [supabase/README.md](supabase/README.md) before any database update. `render.yaml` provides an explicitly Free demo/pilot hosting configuration with automatic deployment disabled. Free hosting has sleep/usage limits; no always-on availability is promised.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This build uses a shared agency data model. Public signup must be disabled and unrelated businesses must not share its database. The public landing offers guided demos, not automatic product access. Social assets, captions and a recording script are in `marketing/launch`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Website integration, physical iPhone verification, closed-app push, automated outbound email and separate business workspaces are not completed by deploying this repository.

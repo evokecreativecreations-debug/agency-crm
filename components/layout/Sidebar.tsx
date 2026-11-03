@@ -2,8 +2,9 @@
 
 import { cn } from "@/lib/utils";
 import { navItems } from "@/lib/navigation";
-import { Building2, ChevronsLeft, ChevronsRight, Layers2, LockKeyhole, Settings2, X } from "lucide-react";
+import { Building2, ChevronsLeft, ChevronsRight, LockKeyhole, Settings2, X } from "lucide-react";
 import Link from "next/link";
+import { Brand } from "@/components/layout/Brand";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
@@ -71,11 +72,8 @@ export function Sidebar({ mobileOpen = false, onMobileClose, activeHref }: Sideb
   }
   function brand(showLabels: boolean) {
     return (
-      <Link href="/dashboard" aria-label="Agency CRM dashboard" className={cn("flex items-center gap-3", !showLabels && "justify-center")}>
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-signal text-on-signal">
-          <Layers2 className="h-5 w-5" aria-hidden="true" />
-        </span>
-        {showLabels && <span className="text-base font-semibold tracking-tight text-ink">Agency<span className="ml-1 font-normal text-slate">CRM</span></span>}
+      <Link href="/dashboard" aria-label="EvokeFlow CRM dashboard" className={cn("flex items-center gap-3", !showLabels && "justify-center")}>
+        <Brand compact={!showLabels} />
       </Link>
     );
   }

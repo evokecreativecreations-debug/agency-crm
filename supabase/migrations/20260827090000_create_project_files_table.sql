@@ -32,29 +32,73 @@ create index if not exists project_files_created_at_idx
 alter table public.project_files
   enable row level security;
 
-create policy "Authenticated users can view project files"
+-- Keep an existing policy's permissions intact on manually initialized projects.
+do $$
+begin
+  if not exists (
+    select 1 from pg_policies
+    where schemaname = 'public' and tablename = 'project_files'
+      and policyname = 'Authenticated users can view project files'
+  ) then
+    create policy "Authenticated users can view project files"
 on public.project_files
 for select
 to authenticated
 using (true);
+  end if;
+end;
+$$;
 
-create policy "Authenticated users can insert project files"
+-- Keep an existing policy's permissions intact on manually initialized projects.
+do $$
+begin
+  if not exists (
+    select 1 from pg_policies
+    where schemaname = 'public' and tablename = 'project_files'
+      and policyname = 'Authenticated users can insert project files'
+  ) then
+    create policy "Authenticated users can insert project files"
 on public.project_files
 for insert
 to authenticated
 with check (true);
+  end if;
+end;
+$$;
 
-create policy "Authenticated users can update project files"
+-- Keep an existing policy's permissions intact on manually initialized projects.
+do $$
+begin
+  if not exists (
+    select 1 from pg_policies
+    where schemaname = 'public' and tablename = 'project_files'
+      and policyname = 'Authenticated users can update project files'
+  ) then
+    create policy "Authenticated users can update project files"
 on public.project_files
 for update
 to authenticated
 using (true)
 with check (true);
+  end if;
+end;
+$$;
 
-create policy "Authenticated users can delete project files"
+-- Keep an existing policy's permissions intact on manually initialized projects.
+do $$
+begin
+  if not exists (
+    select 1 from pg_policies
+    where schemaname = 'public' and tablename = 'project_files'
+      and policyname = 'Authenticated users can delete project files'
+  ) then
+    create policy "Authenticated users can delete project files"
 on public.project_files
 for delete
 to authenticated
 using (true);
+  end if;
+end;
+$$;
 
 commit;

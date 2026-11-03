@@ -1,5 +1,6 @@
 "use client";
 
+import { Brand } from "@/components/layout/Brand";
 import { createClient } from "@/lib/supabase/client";
 import { getSafeRedirect } from "@/features/auth/redirect";
 import { ArrowLeft, LockKeyhole, Mail } from "lucide-react";
@@ -113,15 +114,7 @@ function LoginForm() {
 
           <div className="relative flex w-full flex-col justify-between p-10 xl:p-14">
             <div>
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] bg-signal text-sm font-bold text-on-signal">
-                  A
-                </div>
-
-                <span className="text-lg font-semibold tracking-tight text-white">
-                  Agency CRM
-                </span>
-              </div>
+              <Brand inverse />
             </div>
 
             <div className="max-w-lg">
@@ -130,7 +123,7 @@ function LoginForm() {
               </p>
 
               <h1 className="mt-5 text-4xl font-semibold tracking-tight text-white xl:text-5xl">
-                Everything your agency needs, in one place.
+                From first inquiry to final payment.
               </h1>
 
               <p className="mt-5 max-w-md text-base leading-7 text-white/60">
@@ -140,7 +133,7 @@ function LoginForm() {
             </div>
 
             <p className="text-xs text-white/40">
-              Internal CRM · Secure workspace
+              Private agency workspace · Preview
             </p>
           </div>
         </section>
@@ -149,15 +142,7 @@ function LoginForm() {
         <section className="flex min-h-dvh items-center justify-center px-5 py-10 sm:px-8 lg:px-12 xl:px-20">
           <div className="w-full max-w-md">
             {/* Mobile brand */}
-            <div className="mb-10 flex items-center gap-3 lg:hidden">
-              <div className="flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)] bg-ink text-sm font-bold text-surface">
-                A
-              </div>
-
-              <span className="text-lg font-semibold tracking-tight text-ink">
-                Agency CRM
-              </span>
-            </div>
+            <div className="mb-10 lg:hidden"><Brand /></div>
 
             {!forgotMode ? (
               <>
@@ -171,7 +156,7 @@ function LoginForm() {
                   </h2>
 
                   <p className="mt-3 text-sm leading-6 text-slate">
-                    Enter your credentials to continue to Agency CRM.
+                    Enter your credentials to continue to EvokeFlow.
                   </p>
                 </div>
 

@@ -2,23 +2,23 @@
 
 /*
  * ============================================================
- * DESIGN TOKENS — Agency CRM
+ * DESIGN TOKENS — EvokeFlow CRM
  * ============================================================
  */
 
 :root {
-  --color-paper: #f6f7f9;
+  --color-paper: #f4f7f4;
   --color-surface: #ffffff;
   --color-line: #e8eaee;
   --color-line-strong: #d4d9e1;
 
-  --color-ink: #19212d;
+  --color-ink: #142e27;
   --color-slate: #697386;
   --color-muted: #8892a2;
 
-  --color-signal: #107c66;
-  --color-signal-hover: #096451;
-  --color-signal-soft: #eaf5f0;
+  --color-signal: #347c63;
+  --color-signal-hover: #28634e;
+  --color-signal-soft: #deeee5;
 
   --color-amber: #c2760c;
   --color-amber-soft: #fbf0dd;
@@ -40,7 +40,7 @@
   --color-stage-paid: #1c8a5e;
 
   --color-on-signal: #ffffff;
-  --color-brand-panel: #142b26;
+  --color-brand-panel: #102722;
   --color-overlay: #101820;
   --color-project-soft: #f1ecfa;
   --color-sidebar: #ffffff;

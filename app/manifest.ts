@@ -6,15 +6,15 @@ import type { MetadataRoute } from "next";
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Agency CRM",
-    short_name: "Agency CRM",
-    description: "Internal CRM — inquiries to invoices, in one place.",
+    name: "EvokeFlow CRM",
+    short_name: "EvokeFlow",
+    description: "From first inquiry to final payment.",
     id: "/",
     scope: "/",
     start_url: "/dashboard",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#111111",
+    background_color: "#F4F7F4",
+    theme_color: "#102722",
     icons: [
       {
         src: "/icons/icon-192.png",

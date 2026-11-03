@@ -6,6 +6,11 @@ For a new database, run the SQL migrations in filename order. The new
 The clients migration is now in migrations/, and safely tolerates policies from
 an earlier manual setup.
 
+The project-files migration also checks for each existing policy before creating
+it. This fixes the GitHub Supabase Preview duplicate-policy failure while
+preserving any pre-existing policy definitions, including stricter ones. Do not
+rerun the full migration history on the live project to apply this source fix.
+
 ## Existing CRM database
 
 Before using the updated inquiry-to-lead conversion, apply
