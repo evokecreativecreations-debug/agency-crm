@@ -37,7 +37,12 @@ in-memory PostgreSQL database using PGlite. It never uses .env.local credentials
 or modifies the live Supabase project. PGlite is a single-connection test engine;
 true multi-session concurrency still needs verification against a staging server.
 
-## October 21 feature batch — apply once, after review
+## October 21 feature batch — applied manually 4 November 2026
+
+Owner approval was received and this file was applied successfully to the existing
+CRM project on 4 November 2026. Live schema/auth checks passed and existing
+counts/totals were preserved. Do not rerun it on that project. Production GitHub
+auto-deploy remains off until migration-history reconciliation is reviewed.
 
 `migrations/20261021090000_followups_and_billing.sql` is a separate, transactional
 update for personal lead follow-ups, quotation drafts and itemised invoices.
@@ -46,8 +51,8 @@ records. Old invoices retain their existing amount and an empty item list until
 edited. Existing notifications remain shared legacy notices; new follow-up
 notifications are scoped to their owner with RLS.
 
-Apply this file on its own to the existing CRM database before releasing this
-feature batch. Do not rerun it: the new tables/triggers intentionally fail if the
+For another existing CRM database that does not have this batch, review and
+apply this file on its own before releasing it. Do not rerun it: the new tables/triggers intentionally fail if the
 batch is already installed. A failure rolls back the entire transaction.
 
 The invoice and quotation triggers calculate totals in PostgreSQL and allocate

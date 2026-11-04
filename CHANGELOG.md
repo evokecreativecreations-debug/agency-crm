@@ -167,3 +167,9 @@ operation and remaining staging/iPhone checks.
 - Refreshed public offline asset cache version and verified old CRM caches are removed without touching other apps.
 - Live database activation, signup-setting verification, public hosting, physical iPhone checks and separate-business isolation remain rollout work.
 - Fixed the observed Supabase Preview failure caused by duplicate project-file policies; a new PostgreSQL test verifies retries preserve restrictive existing policy definitions. No live SQL was executed.
+
+### 4 November activation verification
+
+- Applied the explicitly owner-approved follow-up/quotation/billing SQL successfully to the existing Free Supabase project. Counts and invoice/payment aggregates were preserved; no existing business records were deleted.
+- Verified public signup is disabled, anonymous function execution is denied, and the authenticated Today/Quotations views load.
+- Kept GitHub production auto-deploy off to avoid replaying manually applied migrations; paid automatic branching is off. See supabase/activation-notes.md.
