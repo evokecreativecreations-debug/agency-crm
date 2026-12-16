@@ -8,7 +8,24 @@ import {
 } from "@/lib/gmail/client";
 import { createServiceClient } from "@/lib/supabase/service";
 
+// Logs only a short, token-free reason (e.g. "invalid_client"), never the
+// raw error: Google OAuth errors can carry tokens in their request metadata.
+function safeOAuthReason(error: unknown): string {
+  const e = error as {
+    response?: { status?: number; data?: { error?: unknown } };
+    status?: number;
+    code?: unknown;
+  };
+  const oauthError = e?.response?.data?.error;
+  const reason = typeof oauthError === "string" ? oauthError
+    : typeof e?.code === "string" ? e.code
+    : "unknown";
+  const status = e?.response?.status ?? e?.status;
+  return `${reason.replace(/[^a-z0-9_.-]/gi, "").slice(0, 40)}${status ? ` (${status})` : ""}`;
+}
+
 export async function GET(request: Request) {
+  let step = "start";
   try {
     const supabaseSession = await createClient();
     const { data: { user }, error: userError } = await supabaseSession.auth.getUser();
@@ -43,6 +60,7 @@ export async function GET(request: Request) {
       );
     }
 
+    step = "token_exchange";
     const tokens = await getGmailTokens(code);
 
     if (!tokens.access_token) {
@@ -51,6 +69,7 @@ export async function GET(request: Request) {
 
     const gmail = createGmailClient(tokens.access_token);
 
+    step = "gmail_profile";
     const profile = await gmail.users.getProfile({
       userId: "me",
     });
@@ -61,6 +80,7 @@ export async function GET(request: Request) {
       throw new Error("Unable to determine Gmail address.");
     }
 
+    step = "save_connection";
     const supabase = createServiceClient();
 
     const { error: dbError } = await supabase
@@ -91,9 +111,8 @@ export async function GET(request: Request) {
       email,
       message: "Gmail account connected successfully.",
     });
-  } catch {
-    // OAuth errors can contain tokens in their request metadata.
-    console.error("Gmail callback failed");
+  } catch (error) {
+    console.error(`Gmail callback failed at ${step}: ${safeOAuthReason(error)}`);
 
     return NextResponse.json(
       { error: "Failed to complete Gmail authentication" },

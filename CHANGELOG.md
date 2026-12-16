@@ -191,3 +191,5 @@ operation and remaining staging/iPhone checks.
 - `.env.local.example`: documented `RESEND_FROM_EMAIL` and `RESEND_REPLY_TO`.
 - Checks: `npm run build` (31 routes), `npx tsc --noEmit`, `npm run lint` and `npm test` (38 pass, 0 fail). Live send not yet tested.
 - Live: Resend variables set on Netlify and `f0033f8` deployed (builds turned off again; 270 credits left). Health/login/redirect re-checked; `/api/messages/send` rejects anonymous requests (401). A real send needs a Gmail-synced conversation.
+- Fixed live login "Invalid API key": the Netlify value of `NEXT_PUBLIC_SUPABASE_ANON_KEY` had a stray leading `=`; re-entered by the owner and redeployed without cache. Verified Supabase accepts the live key.
+- `app/api/gmail/callback/route.ts`: the failure log now names the failing step and a short token-free reason (e.g. `token_exchange: invalid_client (401)`), to diagnose the live Gmail connect error. No tokens or secrets are logged.
