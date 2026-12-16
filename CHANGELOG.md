@@ -190,3 +190,4 @@ operation and remaining staging/iPhone checks.
 - Reason: `evokecreativecreations.com` is verified in Resend for sending but has no MX/inbox, so replies to the From address would bounce.
 - `.env.local.example`: documented `RESEND_FROM_EMAIL` and `RESEND_REPLY_TO`.
 - Checks: `npm run build` (31 routes), `npx tsc --noEmit`, `npm run lint` and `npm test` (38 pass, 0 fail). Live send not yet tested.
+- Live: Resend variables set on Netlify and `f0033f8` deployed (builds turned off again; 270 credits left). Health/login/redirect re-checked; `/api/messages/send` rejects anonymous requests (401). A real send needs a Gmail-synced conversation.
