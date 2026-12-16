@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: { agentUpgrade: "security" },
   outputFileTracingIncludes: { "/api/billing/*": ["./features/invoices/fonts/*.ttf"] },
   async headers() {
     return [
