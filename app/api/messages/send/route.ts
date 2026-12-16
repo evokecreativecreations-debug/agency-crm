@@ -25,6 +25,8 @@ export async function POST(request: Request) {
 
     const resendApiKey = process.env.RESEND_API_KEY;
     const fromEmail = process.env.RESEND_FROM_EMAIL;
+    // Optional: where client replies go (e.g. the agency Gmail inbox).
+    const replyTo = process.env.RESEND_REPLY_TO?.trim();
 
     if (!resendApiKey || !fromEmail) {
       return NextResponse.json(
@@ -58,6 +60,7 @@ export async function POST(request: Request) {
         to: [conversation.participant_email],
         subject: conversation.subject,
         text: body.bodyText.trim(),
+        ...(replyTo ? { reply_to: replyTo } : {}),
       }),
     });
 

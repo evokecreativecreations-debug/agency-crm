@@ -183,3 +183,10 @@ operation and remaining staging/iPhone checks.
 - Supabase Auth Site URL now points at the live origin, with `/reset-password` as the only redirect. Public signup confirmed disabled.
 - Verified live: anonymous health check, login redirect for `/dashboard`, owner sign-in. PDF download, the full test-data flow, iPhone checks, Gmail and Resend setup are still open (see TASKS.md).
 - Docs only: LAUNCH.md, PROJECT.md, TASKS.md and this file. No code, schema or folder changes.
+
+## 2026-12-16 — Reply-To for outgoing CRM emails
+
+- `app/api/messages/send/route.ts`: new optional `RESEND_REPLY_TO`. When set, Resend emails include a Reply-To, so client replies reach the agency Gmail. When unset, behaviour is unchanged.
+- Reason: `evokecreativecreations.com` is verified in Resend for sending but has no MX/inbox, so replies to the From address would bounce.
+- `.env.local.example`: documented `RESEND_FROM_EMAIL` and `RESEND_REPLY_TO`.
+- Checks: `npm run build` (31 routes), `npx tsc --noEmit`, `npm run lint` and `npm test` (38 pass, 0 fail). Live send not yet tested.

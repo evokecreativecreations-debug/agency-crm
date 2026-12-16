@@ -441,6 +441,7 @@ Marketing website changes and deployment remain outside this batch.
 - [ ] One full test-data flow: lead → follow-up → quotation/PDF → accepted quotation → draft invoice → payment
 - [ ] iPhone: Safari login, forms, PDF, Add to Home Screen, offline message
 - [ ] Gmail: Google OAuth app (Testing mode) + `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI`
-- [ ] Resend: free account + `RESEND_API_KEY`, `RESEND_FROM_EMAIL`
+- [x] Optional `RESEND_REPLY_TO` added to the send route so client replies reach the agency Gmail (sending domain has no inbox)
+- [ ] Resend: domain already verified; add a sending-only `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `RESEND_REPLY_TO` on Netlify and test one send
 - [ ] Connect the marketing website's contact form using the new `INQUIRY_API_SECRET`
 - [ ] Monthly Supabase backup routine and a plan to keep the free project from pausing
