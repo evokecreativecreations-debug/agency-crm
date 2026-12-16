@@ -1,5 +1,20 @@
 # EvokeFlow · zero-budget preview launch
 
+## Current hosting — Netlify Free (deployed 16 December 2026)
+
+The CRM is live at **https://evokeflow-crm.netlify.app**, deployed from `main` at commit `3474f50`.
+
+- **Why not Render:** Render asked for a billing card before creating even the Free web service (and before using a Blueprint). That breaks the cost boundary below, so no Render resource was created. `render.yaml` is kept for reference only and is not in use.
+- **Why a separate Netlify account:** the marketing website already runs on Netlify under the `evokecreativecreations-debug` team. Free-plan credits (300/month) are shared across a team, and when they run out Netlify pauses the team's projects. The CRM therefore runs in its own Free team so it can never take the public website offline. Netlify's Free plan permits commercial use. No billing card was added.
+- **Netlify settings:** project `evokeflow-crm`, branch `main`, build `npm run build`, publish `.next`, Node 22, Next.js runtime detected automatically. **Builds are stopped** (no automatic deploy on push; each production deploy costs 15 credits). Production is public; Deploy Previews are private to the Netlify team.
+- **Environment variables set:** `NODE_VERSION`, `CRM_TIME_ZONE`, `NEXT_PUBLIC_SUPABASE_URL`, `WEBSITE_ORIGIN`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (secret), `INQUIRY_API_SECRET` (secret, newly generated — the old `.env.local` placeholder was not used), and `SECRETS_SCAN_OMIT_KEYS=NEXT_PUBLIC_SUPABASE_ANON_KEY` (the anon key is public by design and is embedded in browser code). Not yet set: Google (Gmail) and Resend variables, `LANDING_ORIGIN`.
+- **Deviation from step 4 below:** the service-role key and inquiry secret were added at first deploy, per the 16 December handoff. Website capture is therefore enabled server-side; the website form is not connected yet.
+- **Supabase Auth:** Site URL set to `https://evokeflow-crm.netlify.app`; the only redirect URL is `https://evokeflow-crm.netlify.app/reset-password`. Public signup and anonymous sign-ins confirmed off.
+- **Verified:** `/api/health` returns `{"status":"ok"}` anonymously; `/dashboard` redirects to `/login` without a session; the owner signed in successfully on the live site.
+- **Still to verify:** PDF download on Netlify (fonts are bundled via `outputFileTracingIncludes`), the full lead → payment flow with test data, and the iPhone checks below.
+
+To deploy a new version: Netlify → `evokeflow-crm` → Deploys → **Trigger deploy**. If Netlify will not deploy while builds are stopped, set Build status to Active for that one deploy, then set it back to Stopped.
+
 Prepared 3 November 2026; live activation verified 4 November 2026. This is a private agency workspace with a public demo-request landing page, not a self-service multi-business SaaS release.
 
 ## Ready in this repository

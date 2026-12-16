@@ -173,3 +173,13 @@ operation and remaining staging/iPhone checks.
 - Applied the explicitly owner-approved follow-up/quotation/billing SQL successfully to the existing Free Supabase project. Counts and invoice/payment aggregates were preserved; no existing business records were deleted.
 - Verified public signup is disabled, anonymous function execution is denied, and the authenticated Today/Quotations views load.
 - Kept GitHub production auto-deploy off to avoid replaying manually applied migrations; paid automatic branching is off. See supabase/activation-notes.md.
+
+## 2026-12-16 — Free Netlify deployment
+
+- Deployed the CRM to Netlify Free at https://evokeflow-crm.netlify.app from `main` (3474f50, Next.js 16.5.2).
+- Render was not used: it required a billing card even for the Free web service, which breaks the $0/no-card rule. `render.yaml` is kept but unused.
+- The CRM runs in a Netlify account separate from the marketing website, so shared free credits can never pause the public site.
+- Builds are stopped (no auto-deploy on push). Production is public; Deploy Previews are private.
+- Supabase Auth Site URL now points at the live origin, with `/reset-password` as the only redirect. Public signup confirmed disabled.
+- Verified live: anonymous health check, login redirect for `/dashboard`, owner sign-in. PDF download, the full test-data flow, iPhone checks, Gmail and Resend setup are still open (see TASKS.md).
+- Docs only: LAUNCH.md, PROJECT.md, TASKS.md and this file. No code, schema or folder changes.

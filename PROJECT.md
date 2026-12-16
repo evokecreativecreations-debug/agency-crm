@@ -40,7 +40,7 @@ Any new feature must be built **within** this approved structure. If a feature g
 | Styling | Tailwind CSS |
 | Database + Auth | Supabase (Postgres + Auth + Row Level Security) |
 | File Storage | Supabase Storage |
-| Hosting | Vercel (planned) |
+| Hosting | Netlify Free, separate account — live at https://evokeflow-crm.netlify.app (since 2026-12-16; see LAUNCH.md) |
 | PWA | Native Next.js manifest + service worker, iOS-specific meta tags |
 
 ---

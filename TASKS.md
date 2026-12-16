@@ -424,8 +424,23 @@ Website integration and deployment remain outside this fixes batch.
 - [x] Isolated migration/security/billing tests and local browser/PDF checks
 - [ ] Apply the reviewed October 21 migration to live Supabase (owner approval)
 - [ ] Staging multi-session concurrency check before broader team rollout
-- [ ] Actual iPhone installation and device QA after Vercel deployment
+- [ ] Actual iPhone installation and device QA after deployment (now live on Netlify)
 
 Future improvements (not built): background iPhone push, reusable proposal
 presets, document email sending/approval links, additional currencies/RTL PDFs.
 Marketing website changes and deployment remain outside this batch.
+
+### Deployment — 2026-12-16
+
+- [x] Hosting decided: Netlify Free in a separate account (Render needed a billing card; Vercel Hobby is non-commercial only)
+- [x] CRM deployed at https://evokeflow-crm.netlify.app from `main` (3474f50); builds stopped, production public, previews private
+- [x] Pre-build environment variables set (see LAUNCH.md)
+- [x] Supabase Auth Site URL and `/reset-password` redirect set; public signup confirmed off
+- [x] Live health check, login redirect and owner sign-in verified
+- [ ] PDF download verified on the live site
+- [ ] One full test-data flow: lead → follow-up → quotation/PDF → accepted quotation → draft invoice → payment
+- [ ] iPhone: Safari login, forms, PDF, Add to Home Screen, offline message
+- [ ] Gmail: Google OAuth app (Testing mode) + `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI`
+- [ ] Resend: free account + `RESEND_API_KEY`, `RESEND_FROM_EMAIL`
+- [ ] Connect the marketing website's contact form using the new `INQUIRY_API_SECRET`
+- [ ] Monthly Supabase backup routine and a plan to keep the free project from pausing
