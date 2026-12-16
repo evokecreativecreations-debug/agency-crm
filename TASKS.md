@@ -440,7 +440,9 @@ Marketing website changes and deployment remain outside this batch.
 - [ ] PDF download verified on the live site
 - [ ] One full test-data flow: lead → follow-up → quotation/PDF → accepted quotation → draft invoice → payment
 - [ ] iPhone: Safari login, forms, PDF, Add to Home Screen, offline message
-- [ ] Gmail: Google OAuth app (Testing mode) + `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI`
+- [x] Gmail: existing OAuth client (Testing mode, evokecreativecreations@gmail.com test user) given the live callback; `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` set; connected and first sync OK (10 fetched, 10 inserted)
+- [ ] Reconnect Gmail every 7 days while the OAuth app is in Testing mode (Google expires refresh tokens)
+- [ ] Optional feature (needs approval): Connect/Sync Gmail buttons in the CRM — today connect is the `/api/gmail/auth` link and sync is a POST to `/api/gmail/sync`
 - [x] Optional `RESEND_REPLY_TO` added to the send route so client replies reach the agency Gmail (sending domain has no inbox)
 - [x] Resend: domain already verified; `RESEND_API_KEY` (secret), `RESEND_FROM_EMAIL`, `RESEND_REPLY_TO` set on Netlify; redeployed f0033f8 (builds stopped again)
 - [ ] Test one real send from Messages (needs Gmail sync first: conversations are only created by Gmail sync)
