@@ -454,4 +454,4 @@ Marketing website changes and deployment remain outside this batch.
 - [x] Website bridge live 2026-12-17: new `INQUIRY_API_SECRET` set on both Netlify projects, CRM redeployed (719ae89, builds stopped again), website merged and auto-deployed (da96d4f); live test enquiry arrived as source Website and was deleted
 - [ ] Monthly Supabase backup routine and a plan to keep the free project from pausing
 - [x] EvokeFlow landing page live at https://evokecreativecreations.com/evokeflow (website 49219da), with light animations; demo requests reach CRM Inquiries
-- [ ] Optional (owner decision): link `/evokeflow` from the studio site's footer or menu
+- [x] Studio site footer (all pages) and HTML sitemap link to `/evokeflow` (website 1bd209f)
