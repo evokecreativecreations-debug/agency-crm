@@ -451,5 +451,5 @@ Marketing website changes and deployment remain outside this batch.
 - [x] Test send from Messages: owner replied to a self-sent test email; delivered from hello@evokecreativecreations.com and replies route to Gmail (2026-12-17)
 - [ ] Gmail sync reads only the latest 10 messages and skips Spam; the first test email landed in Spam
 - [x] Website contact form bridge built (website repo branch `crm-inquiry-bridge`, da96d4f): Netlify Function on the website forwards to `/api/inquiries`; no CRM code change
-- [ ] Website: owner adds `INQUIRY_API_SECRET` to the website's Netlify project, merges `crm-inquiry-bridge`, deploys; then one live test enquiry
+- [x] Website bridge live 2026-12-17: new `INQUIRY_API_SECRET` set on both Netlify projects, CRM redeployed (719ae89, builds stopped again), website merged and auto-deployed (da96d4f); live test enquiry arrived as source Website and was deleted
 - [ ] Monthly Supabase backup routine and a plan to keep the free project from pausing

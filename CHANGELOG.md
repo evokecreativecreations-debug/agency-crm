@@ -212,3 +212,4 @@ operation and remaining staging/iPhone checks.
 - The marketing website (separate repo `evokecreative-website`) gets a server-side Netlify Function that forwards contact-form enquiries to this CRM's `/api/inquiries` with `INQUIRY_API_SECRET`, so the secret never reaches the browser. Web3Forms email is unchanged.
 - No code change in this repo. The CRM's `WEBSITE_ORIGIN` CORS setting is not involved (server-to-server call).
 - Pending: secret on the website's Netlify project, merge of branch `crm-inquiry-bridge`, website deploy, live test.
+- Live: `INQUIRY_API_SECRET` replaced with a new key on both Netlify projects (the old value could not be read back). CRM redeployed at 719ae89 and builds stopped again; a wrong key returns 401. Website merged and deployed; a live TEST enquiry arrived with source Website and was deleted.
