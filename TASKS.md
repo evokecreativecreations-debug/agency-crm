@@ -439,7 +439,8 @@ Marketing website changes and deployment remain outside this batch.
 - [x] Live health check, login redirect and owner sign-in verified
 - [x] PDF download verified on the live site (quotation QUO-0001 and invoice INV-0005: 200, `application/pdf`, totals correct) — 2026-12-17
 - [x] One full test-data flow: lead → follow-up → quotation/PDF → accepted quotation → draft invoice → payment (2026-12-17, all steps pass)
-- [ ] Delete the TEST records when no longer needed: inquiry/lead/client "TEST Client (delete me)", project "TEST Logo project (delete me)", QUO-0001, INV-0005 and its $200 TEST payment
+- [x] TEST records deleted 2026-12-17 (Supabase SQL Editor, one transaction by exact IDs; the CRM has no delete for quotations, projects or invoices)
+- [ ] Optional feature (needs approval): delete for quotations/projects/invoices in the CRM — quotations have no delete policy, so a quote blocks removing its lead, client and invoice
 - [ ] Minor: a new manual inquiry only appears in the Inquiries list after a page reload
 - [ ] iPhone: Safari login, forms, PDF, Add to Home Screen, offline message
 - [x] Gmail: existing OAuth client (Testing mode, evokecreativecreations@gmail.com test user) given the live callback; `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` set; connected and first sync OK (10 fetched, 10 inserted)

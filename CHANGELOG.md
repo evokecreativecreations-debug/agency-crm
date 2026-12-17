@@ -205,3 +205,4 @@ operation and remaining staging/iPhone checks.
   - Invoice PDF checked (balance due $450). A $200 TEST payment set the invoice to Partially Paid with $250 remaining.
 - Finding: a new manual inquiry showed in the list only after reloading the page (data was saved).
 - Docs only: TASKS.md and this file. No code, schema or deploy changes.
+- Cleanup: all 8 TEST rows (inquiry, lead, follow-up, client, project, QUO-0001, INV-0005, $200 payment) deleted in one transaction from the Supabase SQL Editor by exact IDs, after a read-only preview. Activity log entries were left as the audit trail. Because numbers are max+1, the next real quotation is QUO-0001 and the next invoice INV-0005.
