@@ -195,3 +195,13 @@ operation and remaining staging/iPhone checks.
 - `app/api/gmail/callback/route.ts`: the failure log now names the failing step and a short token-free reason (e.g. `token_exchange: invalid_client (401)`), to diagnose the live Gmail connect error. No tokens or secrets are logged.
 - Gmail live: added `https://evokeflow-crm.netlify.app/api/gmail/callback` to the existing Google OAuth client (localhost kept; Testing mode unchanged), set the 3 Google variables, fixed a leading `=` in the Netlify `SUPABASE_SERVICE_ROLE_KEY`, redeployed. Owner connected Gmail; first sync fetched and inserted 10 messages.
 - 2026-12-17: Outgoing email verified live. The earlier `RESEND_API_KEY` on Netlify was invalid; a new sending-only key (domain `evokecreativecreations.com`) was created and set, then redeployed. A reply from CRM Messages arrived from `hello@evokecreativecreations.com`, and Reply-To routes answers to the agency Gmail.
+
+## 2026-12-17 — Live end-to-end test with TEST data
+
+- Ran the full flow on https://evokeflow-crm.netlify.app with clearly labelled TEST records (no emails sent, no real money):
+  - Inquiry "TEST Client (delete me)" added manually → converted to a lead → "Contacted just now" → follow-up reminder for 18 Dec 11:00.
+  - Quotation QUO-0001 ($500 item − $50 discount = $450, $200 advance requested) → PDF opened and checked → Sent → Accepted.
+  - Converting needs a client and project first (by design): lead → client, project "TEST Logo project (delete me)" created, then "Create invoice" made draft INV-0005 ($450, due 2027-01-31); the quotation locked for editing.
+  - Invoice PDF checked (balance due $450). A $200 TEST payment set the invoice to Partially Paid with $250 remaining.
+- Finding: a new manual inquiry showed in the list only after reloading the page (data was saved).
+- Docs only: TASKS.md and this file. No code, schema or deploy changes.

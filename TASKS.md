@@ -437,8 +437,10 @@ Marketing website changes and deployment remain outside this batch.
 - [x] Pre-build environment variables set (see LAUNCH.md)
 - [x] Supabase Auth Site URL and `/reset-password` redirect set; public signup confirmed off
 - [x] Live health check, login redirect and owner sign-in verified
-- [ ] PDF download verified on the live site
-- [ ] One full test-data flow: lead → follow-up → quotation/PDF → accepted quotation → draft invoice → payment
+- [x] PDF download verified on the live site (quotation QUO-0001 and invoice INV-0005: 200, `application/pdf`, totals correct) — 2026-12-17
+- [x] One full test-data flow: lead → follow-up → quotation/PDF → accepted quotation → draft invoice → payment (2026-12-17, all steps pass)
+- [ ] Delete the TEST records when no longer needed: inquiry/lead/client "TEST Client (delete me)", project "TEST Logo project (delete me)", QUO-0001, INV-0005 and its $200 TEST payment
+- [ ] Minor: a new manual inquiry only appears in the Inquiries list after a page reload
 - [ ] iPhone: Safari login, forms, PDF, Add to Home Screen, offline message
 - [x] Gmail: existing OAuth client (Testing mode, evokecreativecreations@gmail.com test user) given the live callback; `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` set; connected and first sync OK (10 fetched, 10 inserted)
 - [ ] Reconnect Gmail every 7 days while the OAuth app is in Testing mode (Google expires refresh tokens)
