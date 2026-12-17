@@ -445,6 +445,7 @@ Marketing website changes and deployment remain outside this batch.
 - [ ] Optional feature (needs approval): Connect/Sync Gmail buttons in the CRM — today connect is the `/api/gmail/auth` link and sync is a POST to `/api/gmail/sync`
 - [x] Optional `RESEND_REPLY_TO` added to the send route so client replies reach the agency Gmail (sending domain has no inbox)
 - [x] Resend: domain already verified; `RESEND_API_KEY` (secret), `RESEND_FROM_EMAIL`, `RESEND_REPLY_TO` set on Netlify; redeployed f0033f8 (builds stopped again)
-- [ ] Test one real send from Messages (needs Gmail sync first: conversations are only created by Gmail sync)
+- [x] Test send from Messages: owner replied to a self-sent test email; delivered from hello@evokecreativecreations.com and replies route to Gmail (2026-12-17)
+- [ ] Gmail sync reads only the latest 10 messages and skips Spam; the first test email landed in Spam
 - [ ] Connect the marketing website's contact form using the new `INQUIRY_API_SECRET`
 - [ ] Monthly Supabase backup routine and a plan to keep the free project from pausing
