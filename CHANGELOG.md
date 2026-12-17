@@ -213,3 +213,8 @@ operation and remaining staging/iPhone checks.
 - No code change in this repo. The CRM's `WEBSITE_ORIGIN` CORS setting is not involved (server-to-server call).
 - Pending: secret on the website's Netlify project, merge of branch `crm-inquiry-bridge`, website deploy, live test.
 - Live: `INQUIRY_API_SECRET` replaced with a new key on both Netlify projects (the old value could not be read back). CRM redeployed at 719ae89 and builds stopped again; a wrong key returns 401. Website merged and deployed; a live TEST enquiry arrived with source Website and was deleted.
+
+## 2026-12-17 — Landing page moved to the studio website
+
+- The demo-request landing page from `marketing/evokeflow/dist` was copied into the website repo as `/evokeflow` (branch `evokeflow-landing`, 5cf7c4a) with a working demo form (email + CRM copy). The copy in this repo is kept unchanged as the original; the website version is the one to publish.
+- No code change in this repo.
