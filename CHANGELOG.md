@@ -218,3 +218,4 @@ operation and remaining staging/iPhone checks.
 
 - The demo-request landing page from `marketing/evokeflow/dist` was copied into the website repo as `/evokeflow` (branch `evokeflow-landing`, 5cf7c4a) with a working demo form (email + CRM copy). The copy in this repo is kept unchanged as the original; the website version is the one to publish.
 - No code change in this repo.
+- Live 2026-12-17: landing page merged and deployed on the studio website (49219da) with light, no-library animations. A TEST demo request reached CRM Inquiries and was deleted.

@@ -453,4 +453,5 @@ Marketing website changes and deployment remain outside this batch.
 - [x] Website contact form bridge built (website repo branch `crm-inquiry-bridge`, da96d4f): Netlify Function on the website forwards to `/api/inquiries`; no CRM code change
 - [x] Website bridge live 2026-12-17: new `INQUIRY_API_SECRET` set on both Netlify projects, CRM redeployed (719ae89, builds stopped again), website merged and auto-deployed (da96d4f); live test enquiry arrived as source Website and was deleted
 - [ ] Monthly Supabase backup routine and a plan to keep the free project from pausing
-- [ ] EvokeFlow landing page at evokecreativecreations.com/evokeflow: built on website branch `evokeflow-landing`; owner review and merge pending
+- [x] EvokeFlow landing page live at https://evokecreativecreations.com/evokeflow (website 49219da), with light animations; demo requests reach CRM Inquiries
+- [ ] Optional (owner decision): link `/evokeflow` from the studio site's footer or menu
